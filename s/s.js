@@ -1,5 +1,6 @@
 // The share page of Kira Music: it reads ?l=<song link>, checks that it is a song of YouTube or SoundCloud (the same rule as the app) and offers two buttons:
 // one that opens the song in Kira Music (kira://play?l=...) and one that opens it on its own site. Nothing is sent anywhere and nothing is stored.
+// A room comes as ?r=<code>&n=<its name> and opens kira://room?c=<code>&n=<name>.
 // A radio station comes as …/s/rd/<station id>?n=<its name> and opens kira://radio?u=<station id> (Kira looks it up; this page asks nobody).
 (function () {
   var YT = /^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$/
@@ -76,6 +77,16 @@
     $('site').hidden = true
     $('ok').hidden = false
     setTimeout(function () { location.href = radioApp }, 800)
+    return
+  }
+  // a room: the code and the name travel in the link, Kira asks before joining
+  var room = params.get('r') || ''
+  if (room) {
+    if (!/^[A-Za-z0-9]{4,8}$/.test(room)) { $('bad').hidden = false; return }
+    var called = String(params.get('n') || '').replace(/\s+/g, ' ').trim().slice(0, 40)
+    var ROOM = { es: ['Te invitaron a una sala', 'Ábrela en Kira Music para escuchar juntos.'], pt: ['Convidaram você para uma sala', 'Abra no Kira Music para ouvir juntos.'], fr: ['Vous êtes invité dans un salon', 'Ouvrez-le dans Kira Music pour écouter ensemble.'], tr: ['Bir odaya davet edildin', 'Birlikte dinlemek için Kira Music’te aç.'], pl: ['Zaproszono Cię do pokoju', 'Otwórz go w Kira Music, aby słuchać razem.'] }
+    var rt = ROOM[lang] || ['You are invited to a room', 'Open it in Kira Music to listen together.']
+    show(called || rt[0], called ? rt[0] + '. ' + rt[1] : rt[1], 'kira://room?c=' + room.toUpperCase() + (called ? '&n=' + encodeURIComponent(called) : ''), '', '', null)
     return
   }
   var song = params.get('l') || fromPath(location.pathname)
