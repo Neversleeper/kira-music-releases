@@ -42,5 +42,7 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
+      # GitHub sometimes takes a while until it sees the package it has just been given («No artifacts named github-pages», 2026-12-14)
+      - run: sleep 20
       - id: deployment
         uses: actions/deploy-pages@v4
