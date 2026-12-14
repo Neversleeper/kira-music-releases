@@ -1,6 +1,6 @@
 # Publishes the small static pages with GitHub Pages (nothing is built, the files are only copied):
 #   /s/          the share page
-#   /            the home of the site (a card whose button downloads the newest installer; __VERSION__ comes from the latest release)
+#   /            the home of the site (the download page; __VERSION__, __DATE__ and __SIZE__ come from the latest release)
 #   /404.html    opens the share page for the pretty links (/s/sc/<artist>/<song>, /s/yt/<id>)
 #   /confirmed/  where the link of the sign-up confirmation email lands
 name: pages
@@ -32,9 +32,12 @@ jobs:
           cp s/index.html s/s.js public/s/
           cp s/404.html public/404.html
           cp confirmed/index.html public/confirmed/
-          V=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName | sed 's/^v//')
-          test -n "$V"
-          sed "s/__VERSION__/$V/g" index.html > public/index.html
+          cp -r img fonts home.css home.js words.js public/
+          # the newest release: its number, its day and the size of the installer
+          R=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName,publishedAt,assets --jq '[(.tagName | ltrimstr("v")), .publishedAt[0:10], ([.assets[] | select(.name | endswith(".exe")) | .size][0] / 1000000 | round)] | @tsv')
+          IFS=$'\t' read -r V D M <<< "$R"
+          test -n "$V" && test -n "$D" && test -n "$M"
+          sed "s/__VERSION__/$V/g; s/__DATE__/$D/g; s/__SIZE__/$M/g" index.html > public/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
