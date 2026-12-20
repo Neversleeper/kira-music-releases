@@ -8,6 +8,8 @@ name: pages
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 */6 * * *' # every six hours, so the number of people on Discord stays close to the truth
   workflow_dispatch: # npm run release starts it after making the release (a release event cannot deploy: Pages only accepts main)
 
 permissions:
@@ -38,7 +40,10 @@ jobs:
           R=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName,publishedAt,assets --jq '[(.tagName | ltrimstr("v")), .publishedAt[0:10], ([.assets[] | select(.name | endswith(".exe")) | .size][0] / 1000000 | round)] | @tsv')
           IFS=$'\t' read -r V D M <<< "$R"
           test -n "$V" && test -n "$D" && test -n "$M"
-          sed "s/__VERSION__/$V/g; s/__DATE__/$D/g; s/__SIZE__/$M/g" index.html > public/index.html
+          # people on the Discord server right now, from its public invitation (empty when Discord does not answer: the page then hides it)
+          O=$(curl -sf -m 15 "https://discord.com/api/v10/invites/U2jZhzQZkr?with_counts=true" | jq -r '.approximate_presence_count // empty' || true)
+          case "$O" in ''|*[!0-9]*) O=0 ;; esac
+          sed "s/__VERSION__/$V/g; s/__DATE__/$D/g; s/__SIZE__/$M/g; s/__ONLINE__/$O/g" index.html > public/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
