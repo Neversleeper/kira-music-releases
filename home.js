@@ -19,6 +19,19 @@
   addEventListener('scroll', onScroll, { passive: true })
   onScroll()
 
+  /* ---- on a phone: Kira is for computers, so the page says so and copies its own link to send it to the computer ---- */
+  const phone = $('#phone')
+  if (navigator.userAgentData?.mobile || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) phone.hidden = false
+  $('#copy').addEventListener('click', async (e) => {
+    const b = e.currentTarget
+    try {
+      await navigator.clipboard.writeText('https://app.kiramusic.workers.dev/')
+      b.textContent = (window.KIRA_WORDS.T[root.lang] ?? {}).copied ?? 'Copied'
+    } catch {
+      /* the browser did not let the page copy: the address is in the bar */
+    }
+  })
+
   /* ---- the links to «Install» open the folded steps ---- */
   const steps = $('#install details')
   const openSteps = () => { if (location.hash === '#install') steps.open = true }

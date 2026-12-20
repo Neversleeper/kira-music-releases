@@ -56,6 +56,9 @@ main, .top, footer { position: relative; z-index: 1; }
 .pill small { display: inline-flex; align-items: center; gap: 6px; padding-left: 12px; margin-left: 2px; border-left: 1px solid var(--line); color: var(--soft); font-weight: 600; font-size: 14px; }
 .pill small i { width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 0 3px #3ddc8433; }
 .pill small[hidden] { display: none; }
+.phone { display: grid; gap: 10px; justify-items: center; max-width: 34ch; font-size: 15px; color: var(--soft); }
+.phone[hidden] { display: none; }
+.phone button { font: 700 15px Jakarta, sans-serif; color: var(--ink); background: var(--lift2); border: 1px solid var(--line); border-radius: 99px; min-height: 44px; padding: 0 20px; cursor: pointer; }
 .others { font-size: 15px; color: var(--faint); }
 .others a { color: var(--soft); font-weight: 700; text-underline-offset: 4px; }
 .others a:hover { color: var(--ink); }
@@ -212,6 +215,7 @@ footer small { flex: 1 0 100%; color: var(--faint); font-size: 13px; }
 }
 @media (max-width: 900px) { .box ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
+  .others a, .meta a { display: inline-block; padding-block: 10px; }
   .news { border-radius: 18px; font-size: 13.5px; }
   .box ul { grid-template-columns: minmax(0, 1fr); }
   .top nav { display: none; }

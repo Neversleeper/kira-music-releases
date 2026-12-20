@@ -19,6 +19,7 @@ window.KIRA_WORDS = {
   },
   T: {
     es: {
+      phoneText: "Kira Music es para computadoras. Abre esta página en tu PC para descargarla.", copyLink: "Copiar el enlace", copied: "Copiado",
       navFeatures: 'Qué hace', navLooks: 'Diseños', navInstall: 'Instalar', navQuestions: 'Preguntas', language: 'Idioma',
       newTag: 'Nuevo', newText: 'Versión {v}: letras que fluyen y reproducción automática a tu manera',
       title: 'Toda tu música en un solo lugar', lead: 'Tus archivos, YouTube y SoundCloud en un solo reproductor. Letras palabra por palabra, playlists desde cualquier enlace, salas con tus amigos y 37 diseños. Gratis y sin anuncios.',
@@ -40,6 +41,7 @@ window.KIRA_WORDS = {
       older: 'Versiones anteriores', note: 'Kira Music no forma parte de YouTube, SoundCloud, Spotify, Deezer ni Apple Music. Las canciones y portadas que se ven aquí son inventadas.'
     },
     pt: {
+      phoneText: "O Kira Music é para computadores. Abra esta página no seu PC para baixar.", copyLink: "Copiar o link", copied: "Copiado",
       navFeatures: 'O que faz', navLooks: 'Visuais', navInstall: 'Instalar', navQuestions: 'Perguntas', language: 'Idioma',
       newTag: 'Novo', newText: 'Versão {v}: letras que fluem e reprodução automática do seu jeito',
       title: 'Toda a sua música em um só lugar', lead: 'Seus arquivos, YouTube e SoundCloud em um só player. Letras palavra por palavra, playlists de qualquer link, salas com os amigos e 37 visuais. Grátis e sem anúncios.',
@@ -61,6 +63,7 @@ window.KIRA_WORDS = {
       older: 'Versões anteriores', note: 'O Kira Music não faz parte do YouTube, SoundCloud, Spotify, Deezer nem Apple Music. As músicas e capas mostradas aqui são inventadas.'
     },
     fr: {
+      phoneText: "Kira Music est fait pour les ordinateurs. Ouvre cette page sur ton PC pour le télécharger.", copyLink: "Copier le lien", copied: "Copié",
       navFeatures: 'Ce qu’il fait', navLooks: 'Apparences', navInstall: 'Installer', navQuestions: 'Questions', language: 'Langue',
       newTag: 'Nouveau', newText: 'Version {v} : des paroles qui coulent et la lecture auto à ta façon',
       title: 'Toute ta musique au même endroit', lead: 'Tes fichiers, YouTube et SoundCloud dans un seul lecteur. Des paroles mot à mot, des playlists depuis n’importe quel lien, des salles avec tes amis et 37 apparences. Gratuit et sans pub.',
@@ -82,6 +85,7 @@ window.KIRA_WORDS = {
       older: 'Versions précédentes', note: 'Kira Music ne fait pas partie de YouTube, SoundCloud, Spotify, Deezer ni Apple Music. Les titres et pochettes montrés ici sont inventés.'
     },
     tr: {
+      phoneText: "Kira Music bilgisayarlar içindir. İndirmek için bu sayfayı bilgisayarında aç.", copyLink: "Bağlantıyı kopyala", copied: "Kopyalandı",
       navFeatures: 'Neler yapar', navLooks: 'Görünümler', navInstall: 'Kurulum', navQuestions: 'Sorular', language: 'Dil',
       newTag: 'Yeni', newText: 'Sürüm {v}: akıp giden sözler ve sana göre otomatik çalma',
       title: 'Tüm müziğin tek bir yerde', lead: 'Dosyaların, YouTube ve SoundCloud tek bir oynatıcıda. Kelime kelime sözler, her bağlantıdan çalma listeleri, arkadaşlarınla odalar ve 37 görünüm. Ücretsiz ve reklamsız.',
@@ -103,6 +107,7 @@ window.KIRA_WORDS = {
       older: 'Eski sürümler', note: 'Kira Music, YouTube, SoundCloud, Spotify, Deezer veya Apple Music’in bir parçası değildir. Burada görülen şarkılar ve kapaklar uydurmadır.'
     },
     pl: {
+      phoneText: "Kira Music jest na komputery. Otwórz tę stronę na komputerze, aby ją pobrać.", copyLink: "Skopiuj link", copied: "Skopiowano",
       navFeatures: 'Co potrafi', navLooks: 'Wyglądy', navInstall: 'Instalacja', navQuestions: 'Pytania', language: 'Język',
       newTag: 'Nowość', newText: 'Wersja {v}: płynące teksty i autoodtwarzanie po twojemu',
       title: 'Cała twoja muzyka w jednym miejscu', lead: 'Twoje pliki, YouTube i SoundCloud w jednym odtwarzaczu. Tekst słowo po słowie, playlisty z dowolnego linku, pokoje ze znajomymi i 37 wyglądów. Za darmo i bez reklam.',
