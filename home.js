@@ -73,13 +73,6 @@
   place()
   addEventListener('resize', place)
 
-  /* ---- the bars under the player: they follow an invented beat, rise at once and fall slowly ---- */
-  const bars = $('#bars')
-  const N = innerWidth < 700 ? 28 : 56
-  const bar = [...Array(N)].map(() => bars.appendChild(document.createElement('i')))
-  const level = new Float32Array(N)
-  watch(bars)
-
   const frame = (now) => {
     requestAnimationFrame(frame)
     if (calm) return
@@ -93,40 +86,20 @@
       const on = rows[at]
       on.style.setProperty('--kp', `${Math.min(100, (t / (LINE_MS * 0.82)) * 100).toFixed(1)}%`)
     }
-    if (live(bars)) {
-      const beat = Math.pow(Math.max(0, Math.sin(now / 250)), 6)
-      for (let i = 0; i < N; i++) {
-        const x = i / N
-        const want = Math.min(1, 0.18 + 0.5 * Math.abs(Math.sin(now / 900 + i * 0.7)) * (1 - x * 0.5) + beat * (1 - x) * 0.45 + 0.12 * Math.sin(now / 130 + i * 2.3))
-        level[i] = want > level[i] ? level[i] + (want - level[i]) * 0.5 : Math.max(want, level[i] - 0.02)
-        bar[i].style.height = `${Math.round(8 + level[i] * 92)}%`
-      }
-    }
   }
   requestAnimationFrame(frame)
-  if (calm) for (const [i, b] of bar.entries()) b.style.height = `${20 + Math.round(40 * Math.abs(Math.sin(i * 0.7)))}%`
-
-  /* ---- card: a line sung word by word ---- */
-  const wordline = $('#wordline')
-  const WORDS = 'We are dancing in the glow'.split(' ')
-  const spans = WORDS.map((w, i) => {
-    const s = document.createElement('span')
-    s.textContent = w + (i < WORDS.length - 1 ? ' ' : '')
-    wordline.append(s)
-    return s
-  })
-  watch(wordline)
-  let sung = 0
-  setInterval(() => {
-    if (calm || !live(wordline)) return
-    sung = (sung + 1) % (WORDS.length + 3)
-    spans.forEach((s, i) => s.classList.toggle('sung', i < sung))
-  }, 420)
-  if (calm) spans.forEach((s, i) => s.classList.toggle('sung', i < 3))
 
   /* ---- card: a playlist brought from a link ---- */
   const linkN = $('#linkN')
   const linkBar = $('.demo-link .prog i')
+  // the covers land one by one while the songs are found
+  const pile = [...Array(7)].map((_, i) => {
+    const c = document.createElement('i')
+    c.className = `art art-${(i % 4) + 1}`
+    $('#pile').append(c)
+    return c
+  })
+  const stack = (part) => pile.forEach((c, i) => c.classList.toggle('in', part >= (i + 0.5) / pile.length))
   watch(linkN)
   let got = 0
   const TOTAL = 128
@@ -135,10 +108,12 @@
     got = got >= TOTAL ? 0 : Math.min(TOTAL, got + 7 + Math.round(Math.random() * 9))
     linkN.textContent = `${got} / ${TOTAL}`
     linkBar.style.width = `${(got / TOTAL) * 100}%`
+    stack(got / TOTAL)
   }, 380)
   if (calm) {
     linkN.textContent = `96 / ${TOTAL}`
     linkBar.style.width = '75%'
+    stack(0.75)
   }
 
   /* ---- card: a room with friends (round pictures with initials, colour from the look) ---- */
@@ -186,12 +161,72 @@
     ['mono', 'Mono', '#f6f5f1', '#1b1b1b', '#c8102e', '#ffffff'],
     ['glass', 'Glass', '#1a0b17', '#fff0f8', '#ff7ab8', '#330a20']
   ]
+
+  /* ---- Kiri, the cat of Kira Music, in 16 × 16 squares: she sits on the window, looks at the pointer and dresses for each look ---- */
+  const CAT = ['..o..........o..', '.opo........opo.', '.oppo......oppo.', '.oyyooooooooyyo.', '.oyyyyyyyyyyyyo.', '.oyysyyyyyysyyo.', '.oyyyyyyyyyyyyo.', '.oyyyyyyyyyyyyo.', '.oppyyynnyyyppo.', '.oyyyywwwwyyyyo.', '..oyyyyyyyyyyo..', '...occcccccco...', '...oyywwwwyyo...', '...oyywwwwyyo...', '...oypyyyypyo...', '...oooooooooo...']
+  const TAIL = [[14, 10, 'o'], [15, 10, 'o'], [13, 11, 'o'], [14, 11, 'y'], [15, 11, 'o'], [13, 12, 'o'], [14, 12, 'y'], [15, 12, 'o'], [13, 13, 'o'], [14, 13, 'y'], [15, 13, 'o'], [14, 14, 'o'], [15, 14, 'o']]
+  const COLOR = { o: '#4a2d00', y: '#ffc83d', s: '#e29a00', w: '#fff1c2', n: '#ff7d9c', p: '#ffb3c7', c: 'var(--accent)' }
+  const EYES = { open: [[4, 6, 2, 2], [10, 6, 2, 2]], happy: [[4, 7, 1, 1], [5, 6, 1, 1], [6, 7, 1, 1], [9, 7, 1, 1], [10, 6, 1, 1], [11, 7, 1, 1]], asleep: [[4, 7, 2, 1], [10, 7, 2, 1]] }
+  const WEAR = {
+    kira: [[10, 2, 2, 2, '#ff6fb5'], [13, 2, 2, 2, '#ff6fb5'], [12, 2, 1, 2, '#d62839']],
+    liquid: [[3, 1, 2, 1, '#ff9ed1'], [2, 2, 1, 1, '#ff9ed1']],
+    gothic: [[4, 11, 8, 1, '#17151c'], [7, 12, 2, 1, '#d62839']],
+    sketch: [[15, 2, 1, 1, '#ff6fb5'], [15, 3, 1, 3, '#ffd23f'], [15, 6, 1, 1, '#f4e9cf'], [15, 7, 1, 1, '#2b1b0e']],
+    anime: [[4, 1, 3, 2, '#d62839'], [9, 1, 3, 2, '#d62839'], [7, 1, 2, 2, '#ff6fb5']],
+    swiss: [[6, 12, 3, 3, '#d62839'], [7, 12, 1, 3, '#fff'], [6, 13, 3, 1, '#fff']],
+    mono: [[9, 5, 4, 1, '#17151c'], [9, 8, 4, 1, '#17151c'], [9, 6, 1, 2, '#17151c'], [12, 6, 1, 2, '#17151c'], [12, 9, 1, 2, '#ffd23f']],
+    glass: [[3, 6, 4, 2, '#7fdcff'], [9, 6, 4, 2, '#7fdcff'], [7, 6, 2, 1, '#4a4e69'], [3, 6, 1, 1, '#fff'], [9, 6, 1, 1, '#fff']]
+  }
+  const layer = (name, squares) => {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+    svg.setAttribute('viewBox', '0 -1 17 17')
+    svg.setAttribute('class', name)
+    svg.setAttribute('shape-rendering', 'crispEdges')
+    for (const [x, y, w, h, fill] of squares) {
+      const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect')
+      for (const [k, v] of Object.entries({ x, y, width: w, height: h })) r.setAttribute(k, v)
+      r.style.fill = fill
+      svg.append(r)
+    }
+    return svg
+  }
+  const draw = (box, look, eyes) => box.replaceChildren(
+    layer('k-tail', TAIL.map(([x, y, c]) => [x, y, 1, 1, COLOR[c]])),
+    layer('k-body', CAT.flatMap((row, y) => [...row].flatMap((c, x) => (c === '.' ? [] : [[x, y, 1, 1, COLOR[c]]])))),
+    layer('k-eyes', [...EYES[eyes].map((e) => [...e, '#2a1600']), ...(eyes === 'open' ? [[4, 6, 1, 1, '#fff'], [10, 6, 1, 1, '#fff']] : [])]),
+    layer('k-wear', WEAR[look] ?? [])
+  )
+  const kiri = $('#kiri')
+  let worn = 'kira'
+  let joy = 0
+  draw(kiri, worn, 'open')
+  draw($('#kiri-end'), worn, 'asleep')
+  addEventListener('pointermove', (e) => {
+    if (calm) return
+    const r = kiri.getBoundingClientRect()
+    const a = Math.atan2(e.clientY - r.y - r.height / 2, e.clientX - r.x - r.width / 2)
+    kiri.style.setProperty('--ex', Math.round(Math.cos(a)))
+    kiri.style.setProperty('--ey', Math.round(Math.sin(a) * 0.8))
+  }, { passive: true })
+  const cheer = () => {
+    clearTimeout(joy)
+    draw(kiri, worn, 'happy')
+    kiri.classList.remove('hop')
+    void kiri.offsetWidth
+    kiri.classList.add('hop')
+    joy = setTimeout(() => draw(kiri, worn, 'open'), 1400)
+  }
+  kiri.addEventListener('click', cheer)
+
   const shot = $('#shot')
   let asked = 0
   const wear = ([id, name, bg, ink, accent, on]) => {
     for (const b of document.querySelectorAll('#looks button')) b.setAttribute('aria-pressed', String(b.dataset.id === id))
     for (const [k, v] of Object.entries({ bg, ink, accent, on })) root.style.setProperty('--' + k, v)
     root.style.colorScheme = /^#f/.test(bg) ? 'light' : 'dark'
+    worn = id
+    cheer()
+    draw($('#kiri-end'), worn, 'asleep')
     const turn = ++asked
     const next = new Image()
     next.sizes = shot.sizes
@@ -251,10 +286,9 @@
     e.textContent = text
     return e
   }
-  const version = (T.en.newText.match(/\d+\.\d+\.\d+/) ?? [''])[0]
   const speak = (l) => {
     root.lang = l
-    for (const e of document.querySelectorAll('[data-t]')) e.textContent = (T[l][e.dataset.t] ?? T.en[e.dataset.t]).replace('{v}', version)
+    for (const e of document.querySelectorAll('[data-t]')) e.textContent = (T[l][e.dataset.t] ?? T.en[e.dataset.t])
     if (!isNaN(day)) date.textContent = day.toLocaleDateString(l, { day: 'numeric', month: 'long', year: 'numeric' })
     tag.lastChild.textContent = ROOM[l] ?? ROOM.en
     $('#box').replaceChildren(...BOX[l].map(([key, name, text]) => {

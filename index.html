@@ -11,7 +11,7 @@
 <meta property="og:title" content="Download Kira Music">
 <meta property="og:description" content="A free music player for Windows, Mac and Linux with 37 looks. Version __VERSION__.">
 <meta property="og:url" content="https://app.kiramusic.workers.dev/">
-<meta property="og:image" content="https://app.kiramusic.workers.dev/img/card2.jpg">
+<meta property="og:image" content="https://app.kiramusic.workers.dev/img/card3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,12 +22,10 @@
 <link rel="stylesheet" href="home.css">
 </head>
 <body>
-<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
 <header class="top">
   <a class="brand" href="#top"><img src="img/icon.svg" alt="" width="34" height="34">Kira Music</a>
   <nav aria-label="Sections">
     <a href="#features" data-t="navFeatures">Features</a>
-    <a href="#looks-band" data-t="navLooks">Looks</a>
     <a href="#install" data-t="navInstall">Install</a>
     <a href="#questions" data-t="navQuestions">Questions</a>
   </nav>
@@ -38,46 +36,54 @@
 
 <main id="top">
   <section class="hero band">
-    <a class="news" href="#features"><b data-t="newTag">New</b><span data-t="newText">Version __VERSION__: lyrics that flow and autoplay your way</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <h1 data-t="title">All your music in one place</h1>
-    <p class="lead" data-t="lead">Your files, YouTube and SoundCloud in one player. Lyrics word by word, playlists from any link, rooms with your friends and 37 looks. Free, with no ads.</p>
-    <div class="ctas">
-      <a class="get" href="https://app.kiramusic.workers.dev/download/windows" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="download">Download for Windows</span></a>
-      <a class="pill" href="https://discord.gg/U2jZhzQZkr" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.6 5.2A17 17 0 0 0 15.4 4l-.5 1.1a15.6 15.6 0 0 0-5.8 0L8.6 4a17 17 0 0 0-4.2 1.2C1.7 9.2 1 13.1 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8-1.8-.9.5-.4a12.2 12.2 0 0 0 11.4 0l.5.4-1.8.9 1.1 1.8a17 17 0 0 0 5.2-2.6c.5-4.5-.7-8.4-3.1-11.8ZM8.7 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Z"/></svg><span>Discord</span><small id="online" data-n="__ONLINE__"><i></i><span id="onlineN">__ONLINE__</span> <span data-t="onlineWord">online</span></small></a>
-    </div>
-    <p class="phone" id="phone" hidden><span data-t="phoneText">Kira Music is for computers. Open this page on your PC to download it.</span> <button type="button" id="copy" data-t="copyLink">Copy the link</button></p>
-    <p class="others"><span data-t="also">Also for</span> <a href="https://app.kiramusic.workers.dev/download/mac">Mac</a> <small>(Apple M1, M2…)</small> · <a href="https://app.kiramusic.workers.dev/download/linux">Ubuntu, Debian</a> · <a href="https://app.kiramusic.workers.dev/download/appimage">Linux (AppImage)</a></p>
-    <p class="meta"><span data-t="version">Version</span> __VERSION__ · <time id="date" datetime="__DATE__">__DATE__</time> · __SIZE__ MB · <a href="#install" data-t="smartscreen">Windows may warn you the first time: how to go on</a></p>
-
-    <div class="app" id="app" aria-label="An example of Kira Music playing a song" role="img">
-      <div class="app-bar"><span></span><span></span><span></span><i>Kira Music</i></div>
-      <div class="app-body">
-        <aside class="app-rail" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b class="on"></b><b></b></aside>
-        <div class="now">
-          <div class="art art-1"><span></span></div>
-          <div class="song"><b>Midnight Vending</b><small>Paper Lanterns</small></div>
-          <div class="time"><span></span></div>
-          <div class="ctl"><i class="sm"></i><i></i><i class="play"></i><i></i><i class="sm"></i></div>
+    <div class="intro">
+      <h1 data-t="title">All your music in one place</h1>
+      <div class="start">
+        <p class="lead" data-t="lead">Your files, YouTube and SoundCloud in one player. Lyrics word by word, playlists from any link, rooms with your friends and 37 looks. Free, with no ads.</p>
+        <div class="ctas">
+          <a class="get" href="https://app.kiramusic.workers.dev/download/windows" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="download">Download for Windows</span></a>
+          <a class="pill" href="https://discord.gg/U2jZhzQZkr" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.6 5.2A17 17 0 0 0 15.4 4l-.5 1.1a15.6 15.6 0 0 0-5.8 0L8.6 4a17 17 0 0 0-4.2 1.2C1.7 9.2 1 13.1 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8-1.8-.9.5-.4a12.2 12.2 0 0 0 11.4 0l.5.4-1.8.9 1.1 1.8a17 17 0 0 0 5.2-2.6c.5-4.5-.7-8.4-3.1-11.8ZM8.7 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Z"/></svg><span>Discord</span><small id="online" data-n="__ONLINE__"><i></i><span id="onlineN">__ONLINE__</span> <span data-t="onlineWord">online</span></small></a>
         </div>
-        <div class="lyr" id="lyr"></div>
+        <p class="phone" id="phone" hidden><span data-t="phoneText">Kira Music is for computers. Open this page on your PC to download it.</span> <button type="button" id="copy" data-t="copyLink">Copy the link</button></p>
+        <p class="others"><span data-t="also">Also for</span> <a href="https://app.kiramusic.workers.dev/download/mac">Mac</a> <small>(Apple M1, M2…)</small> · <a href="https://app.kiramusic.workers.dev/download/linux">Ubuntu, Debian</a> · <a href="https://app.kiramusic.workers.dev/download/appimage">Linux (AppImage)</a></p>
       </div>
-      <div class="bars" id="bars"></div>
+    </div>
+    <div class="stage" id="looks-band">
+      <div class="stage-head">
+        <div class="pick"><p><b data-t="looksTitle">37 looks. Make it yours.</b> <span data-t="looksText">Every look changes the whole app, not only its colours. These are eight of them; the other 29 are inside.</span></p>
+        <div class="looks" role="group" aria-label="Looks" id="looks"></div></div>
+        <button type="button" class="kiri" id="kiri" aria-label="Kiri"></button>
+      </div>
+      <div class="window"><img id="shot" src="img/kira.webp" srcset="img/kira-s.webp 800w, img/kira.webp 1600w" sizes="(max-width: 1300px) 92vw, 1200px" width="1600" height="1000" alt="Kira Music with a library of albums"></div>
+    </div>
+    <p class="meta"><span data-t="version">Version</span> __VERSION__ · <time id="date" datetime="__DATE__">__DATE__</time> · __SIZE__ MB · <a href="#install" data-t="smartscreen">Windows may warn you the first time: how to go on</a></p>
+  </section>
+
+  <section class="sing" id="features">
+    <div class="band">
+      <div class="say">
+        <h2 data-t="c1Title">Lyrics word by word</h2>
+        <p data-t="c1Text">Each word lights up as it is sung, and the lines fall into place one after another. Press a line and the song jumps there.</p>
+      </div>
+      <div class="lyr" id="lyr" aria-hidden="true"></div>
     </div>
   </section>
 
-  <section class="band features" id="features">
-    <p class="kicker" data-t="featuresKicker">What it does</p>
+  <section class="band features">
     <h2 data-t="featuresTitle">Made for the way you listen</h2>
     <div class="cards">
-      <article class="card wide">
-        <div class="demo demo-words" aria-hidden="true"><p id="wordline"></p></div>
-        <h3 data-t="c1Title">Lyrics word by word</h3>
-        <p data-t="c1Text">Each word lights up as it is sung, and the lines fall into place one after another. Press a line and the song jumps there.</p>
-      </article>
-      <article class="card">
-        <div class="demo demo-link" aria-hidden="true"><span class="url">open.spotify.com/playlist/…</span><span class="prog"><i></i></span><small id="linkN">0 / 128</small></div>
+      <article class="card big">
+        <div class="demo demo-link" aria-hidden="true"><span class="url">open.spotify.com/playlist/…</span><div class="pile" id="pile"></div><span class="prog"><i></i></span><small id="linkN">0 / 128</small></div>
         <h3 data-t="c2Title">Your playlists, from any link</h3>
         <p data-t="c2Text">Paste a playlist from Spotify, YouTube, SoundCloud, Deezer or Apple Music and Kira builds it again, song by song.</p>
+      </article>
+      <article class="card tint">
+        <div class="demo demo-share" aria-hidden="true">
+          <p class="bubble">app.kiramusic.workers.dev/yt/…</p>
+          <div class="sent"><span class="art art-3"></span><span><b>Midnight Vending</b><small>Paper Lanterns</small></span><i class="go"></i></div>
+        </div>
+        <h3 data-t="shareTitle">Send a song to anyone</h3>
+        <p data-t="shareText">Your link opens a page with the cover and a play button. They can listen right there, even without Kira.</p>
       </article>
       <article class="card">
         <div class="demo demo-room" aria-hidden="true" id="room"></div>
@@ -89,26 +95,17 @@
         <h3 data-t="c4Title">On your Discord</h3>
         <p data-t="c4Text">Your profile shows the song, the cover and the time, with a button so friends can open it in Kira.</p>
       </article>
-      <article class="card">
+      <article class="card plain">
         <div class="demo demo-moods" aria-hidden="true" id="moods"><span data-t="moodFamiliar">Familiar</span><span data-t="moodBalanced">Balanced</span><span data-t="moodNew">New</span></div>
         <h3 data-t="c5Title">Autoplay your way</h3>
         <p data-t="c5Text">When the queue ends, Kira keeps going with songs like yours, with artists you know, or with new ones.</p>
       </article>
-      <article class="card full">
+      <article class="card plain">
         <div class="demo demo-radio" aria-hidden="true"><span class="live">LIVE</span><span class="st"><b>Lo-fi Station</b><small data-t="radioNow">Now: a song with no name yet</small></span><span class="eq"><i></i><i></i><i></i><i></i></span></div>
         <h3 data-t="c6Title">Radio, podcasts and live streams</h3>
         <p data-t="c6Text">Thousands of stations from all over the world, your podcasts, and the sound of Twitch channels, with a bell when they go live.</p>
       </article>
     </div>
-  </section>
-
-  <section class="band looksband" id="looks-band">
-    <div class="looks-head">
-      <h2 data-t="looksTitle">37 looks. Make it yours.</h2>
-      <p data-t="looksText">Every look changes the whole app, not only its colours. These are eight of them; the other 29 are inside.</p>
-    </div>
-    <div class="looks" role="group" aria-label="Looks" id="looks"></div>
-    <div class="window"><img id="shot" src="img/kira.webp" srcset="img/kira-s.webp 800w, img/kira.webp 1600w" sizes="(max-width: 1300px) 92vw, 1240px" width="1600" height="1000" loading="lazy" alt="Kira Music with a library of albums"></div>
   </section>
 
   <section class="band box">
@@ -145,6 +142,7 @@
   </section>
 
   <section class="band last">
+    <span class="kiri asleep" id="kiri-end" aria-hidden="true"></span>
     <h2 data-t="lastTitle">Start listening</h2>
     <div class="ctas">
       <a class="get" href="https://app.kiramusic.workers.dev/download/windows" rel="noopener noreferrer"><span data-t="download">Download for Windows</span></a>
