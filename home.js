@@ -162,45 +162,37 @@
     ['glass', 'Glass', '#1a0b17', '#fff0f8', '#ff7ab8', '#330a20']
   ]
 
-  /* ---- Kiri, the cat of Kira Music, in 16 × 16 squares: she sits on the window, looks at the pointer and dresses for each look ---- */
-  const CAT = ['..o..........o..', '.opo........opo.', '.oppo......oppo.', '.oyyooooooooyyo.', '.oyyyyyyyyyyyyo.', '.oyysyyyyyysyyo.', '.oyyyyyyyyyyyyo.', '.oyyyyyyyyyyyyo.', '.oppyyynnyyyppo.', '.oyyyywwwwyyyyo.', '..oyyyyyyyyyyo..', '...occcccccco...', '...oyywwwwyyo...', '...oyywwwwyyo...', '...oypyyyypyo...', '...oooooooooo...']
-  const TAIL = [[14, 10, 'o'], [15, 10, 'o'], [13, 11, 'o'], [14, 11, 'y'], [15, 11, 'o'], [13, 12, 'o'], [14, 12, 'y'], [15, 12, 'o'], [13, 13, 'o'], [14, 13, 'y'], [15, 13, 'o'], [14, 14, 'o'], [15, 14, 'o']]
-  const COLOR = { o: '#4a2d00', y: '#ffc83d', s: '#e29a00', w: '#fff1c2', n: '#ff7d9c', p: '#ffb3c7', c: 'var(--accent)' }
-  const EYES = { open: [[4, 6, 2, 2], [10, 6, 2, 2]], happy: [[4, 7, 1, 1], [5, 6, 1, 1], [6, 7, 1, 1], [9, 7, 1, 1], [10, 6, 1, 1], [11, 7, 1, 1]], asleep: [[4, 7, 2, 1], [10, 7, 2, 1]] }
-  const WEAR = {
-    kira: [[10, 2, 2, 2, '#ff6fb5'], [13, 2, 2, 2, '#ff6fb5'], [12, 2, 1, 2, '#d62839']],
-    liquid: [[3, 1, 2, 1, '#ff9ed1'], [2, 2, 1, 1, '#ff9ed1']],
-    gothic: [[4, 11, 8, 1, '#17151c'], [7, 12, 2, 1, '#d62839']],
-    sketch: [[15, 2, 1, 1, '#ff6fb5'], [15, 3, 1, 3, '#ffd23f'], [15, 6, 1, 1, '#f4e9cf'], [15, 7, 1, 1, '#2b1b0e']],
-    anime: [[4, 1, 3, 2, '#d62839'], [9, 1, 3, 2, '#d62839'], [7, 1, 2, 2, '#ff6fb5']],
-    swiss: [[6, 12, 3, 3, '#d62839'], [7, 12, 1, 3, '#fff'], [6, 13, 3, 1, '#fff']],
-    mono: [[9, 5, 4, 1, '#17151c'], [9, 8, 4, 1, '#17151c'], [9, 6, 1, 2, '#17151c'], [12, 6, 1, 2, '#17151c'], [12, 9, 1, 2, '#ffd23f']],
-    glass: [[3, 6, 4, 2, '#7fdcff'], [9, 6, 4, 2, '#7fdcff'], [7, 6, 2, 1, '#4a4e69'], [3, 6, 1, 1, '#fff'], [9, 6, 1, 1, '#fff']]
+  /* ---- Kiri, the same drawing as the logo (src/renderer/src/lib/logoArt.ts): she looks at the pointer, and nothing is put on her (owner, 2026-12-21) ---- */
+  const HEAD = 'M184 276 Q184 164 276 212 L412 292 Q512 270 612 292 L748 212 Q840 164 840 276 L840 568 Q840 846 512 846 Q184 846 184 568 Z'
+  const INK = '#14101f'
+  const shape = (d, fill, line, width) => ({ d, fill: fill ?? 'none', ...(line ? { stroke: line, 'stroke-width': width, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } : {}) })
+  const box = (x, y, w, h, r) => `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}h${2 * r - w}a${r} ${r} 0 0 1 ${-r} ${-r}v${2 * r - h}a${r} ${r} 0 0 1 ${r} ${-r}Z`
+  const EYES = {
+    open: [shape(box(369, 442, 86, 236, 43), INK), shape(box(569, 442, 86, 236, 43), INK)],
+    // a press turns the pause sign of her eyes into play
+    play: [shape('M428 438 L632 560 L428 682 Z', INK, INK, 44)],
+    asleep: [shape('M356 574 Q412 622 468 574', null, INK, 46), shape('M556 574 Q612 622 668 574', null, INK, 46)]
   }
-  const layer = (name, squares) => {
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
-    svg.setAttribute('viewBox', '0 -1 17 17')
-    svg.setAttribute('class', name)
-    svg.setAttribute('shape-rendering', 'crispEdges')
-    for (const [x, y, w, h, fill] of squares) {
-      const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect')
-      for (const [k, v] of Object.entries({ x, y, width: w, height: h })) r.setAttribute(k, v)
-      r.style.fill = fill
-      svg.append(r)
-    }
-    return svg
+  const NS = 'http://www.w3.org/2000/svg'
+  const make = (name, attrs) => {
+    const e = document.createElementNS(NS, name)
+    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v)
+    return e
   }
-  const draw = (box, look, eyes) => box.replaceChildren(
-    layer('k-tail', TAIL.map(([x, y, c]) => [x, y, 1, 1, COLOR[c]])),
-    layer('k-body', CAT.flatMap((row, y) => [...row].flatMap((c, x) => (c === '.' ? [] : [[x, y, 1, 1, COLOR[c]]])))),
-    layer('k-eyes', [...EYES[eyes].map((e) => [...e, '#2a1600']), ...(eyes === 'open' ? [[4, 6, 1, 1, '#fff'], [10, 6, 1, 1, '#fff']] : [])]),
-    layer('k-wear', WEAR[look] ?? [])
-  )
+  const group = (name, shapes) => {
+    const g = make('g', { class: name })
+    g.append(...shapes.map((s) => make('path', s)))
+    return g
+  }
+  const draw = (at, eyes) => {
+    const svg = make('svg', { viewBox: '150 126 724 724' })
+    svg.append(group('k-body', [shape(HEAD, '#ffc83d')]), group('k-eyes ' + eyes, EYES[eyes]))
+    at.replaceChildren(svg)
+  }
   const kiri = $('#kiri')
-  let worn = 'kira'
   let joy = 0
-  draw(kiri, worn, 'open')
-  draw($('#kiri-end'), worn, 'asleep')
+  draw(kiri, 'open')
+  draw($('#kiri-end'), 'asleep')
   addEventListener('pointermove', (e) => {
     if (calm) return
     const r = kiri.getBoundingClientRect()
@@ -210,11 +202,11 @@
   }, { passive: true })
   const cheer = () => {
     clearTimeout(joy)
-    draw(kiri, worn, 'happy')
+    draw(kiri, 'play')
     kiri.classList.remove('hop')
     void kiri.offsetWidth
     kiri.classList.add('hop')
-    joy = setTimeout(() => draw(kiri, worn, 'open'), 1400)
+    joy = setTimeout(() => draw(kiri, 'open'), 1400)
   }
   kiri.addEventListener('click', cheer)
 
@@ -224,9 +216,7 @@
     for (const b of document.querySelectorAll('#looks button')) b.setAttribute('aria-pressed', String(b.dataset.id === id))
     for (const [k, v] of Object.entries({ bg, ink, accent, on })) root.style.setProperty('--' + k, v)
     root.style.colorScheme = /^#f/.test(bg) ? 'light' : 'dark'
-    worn = id
     cheer()
-    draw($('#kiri-end'), worn, 'asleep')
     const turn = ++asked
     const next = new Image()
     next.sizes = shot.sizes
@@ -264,7 +254,6 @@
     lang: 'M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18',
     cat: 'M5 4l3 4h8l3-4v9a7 7 0 0 1-14 0zM9.5 12h.01M14.5 12h.01'
   }
-  const NS = 'http://www.w3.org/2000/svg'
   const icon = (key) => {
     const svg = document.createElementNS(NS, 'svg')
     svg.setAttribute('viewBox', '0 0 24 24')

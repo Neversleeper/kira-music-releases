@@ -65,13 +65,13 @@ main, .top, footer { position: relative; z-index: 1; }
 .window { margin-top: -18px; }
 .kiri { flex: none; position: relative; z-index: 2; width: 102px; height: 102px; margin: 0 5% -6px 0; padding: 0; border: 0; background: none; cursor: pointer; }
 .kiri svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.kiri .k-tail { transform-origin: 78% 82%; animation: tail 2.6s ease-in-out infinite; }
-@keyframes tail { 50% { rotate: 12deg; } }
-.kiri .k-eyes { translate: calc(var(--ex, 0) * 6px) calc(var(--ey, 0) * 6px); }
+.kiri .k-eyes.open path { transform-box: fill-box; transform-origin: 50% 50%; animation: blink 5.2s ease-in-out infinite; }
+@keyframes blink { 0%, 94%, 100% { scale: 1 1; } 97% { scale: 1.06 .1; } }
+.kiri .k-eyes { translate: calc(var(--ex, 0) * 34px) calc(var(--ey, 0) * 34px); transition: translate .18s ease-out; }
 .kiri.hop { animation: hop .5s cubic-bezier(.3, 1.5, .5, 1) 2; }
 @keyframes hop { 40% { translate: 0 -16px; } }
 .kiri.asleep { width: 84px; height: 84px; margin: 0; cursor: default; }
-.kiri.asleep .k-body, .kiri.asleep .k-wear, .kiri.asleep .k-eyes { transform-origin: 50% 100%; animation: breathe 3.4s ease-in-out infinite; }
+.kiri.asleep .k-body, .kiri.asleep .k-eyes { transform-origin: 50% 100%; animation: breathe 3.4s ease-in-out infinite; }
 @keyframes breathe { 50% { scale: 1.02 .97; } }
 .art { aspect-ratio: 1; border-radius: 14px; position: relative; overflow: hidden; }
 .art::after { content: ''; position: absolute; inset: 0; background: radial-gradient(120% 90% at 20% 10%, #ffffff40, transparent 50%); }
