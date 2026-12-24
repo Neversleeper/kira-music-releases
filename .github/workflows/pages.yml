@@ -43,7 +43,7 @@ jobs:
           # people on the Discord server right now, from its public invitation (empty when Discord does not answer: the page then hides it)
           O=$(curl -sf -m 15 "https://discord.com/api/v10/invites/U2jZhzQZkr?with_counts=true" | jq -r '.approximate_presence_count // empty' || true)
           case "$O" in ''|*[!0-9]*) O=0 ;; esac
-          sed "s/__VERSION__/$V/g; s/__DATE__/$D/g; s/__SIZE__/$M/g; s/__ONLINE__/$O/g" index.html > public/index.html
+          sed "s/__REV__/${GITHUB_SHA::8}/g; s/__VERSION__/$V/g; s/__DATE__/$D/g; s/__SIZE__/$M/g; s/__ONLINE__/$O/g" index.html > public/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
