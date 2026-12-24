@@ -19,9 +19,16 @@
   addEventListener('scroll', onScroll, { passive: true })
   onScroll()
 
-  /* ---- on a phone: Kira is for computers, so the page says so and copies its own link to send it to the computer ---- */
+  /* ---- on an Android phone the big button is the one of Android; on an iPhone the page says where Kira runs and copies its own link ---- */
   const phone = $('#phone')
-  if (navigator.userAgentData?.mobile || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) phone.hidden = false
+  if (/Android/i.test(navigator.userAgent)) {
+    for (const a of document.querySelectorAll('.hero .get, .last .get')) {
+      a.href = 'https://app.kiramusic.workers.dev/download/android'
+      const s = a.querySelector('span')
+      s.dataset.t = 'droidGet'
+      s.textContent = 'Download for Android'
+    }
+  } else if (navigator.userAgentData?.mobile || /iPhone|iPad|iPod/i.test(navigator.userAgent)) phone.hidden = false
   $('#copy').addEventListener('click', async (e) => {
     const b = e.currentTarget
     try {

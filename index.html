@@ -6,10 +6,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Kira Music — all your music in one place</title>
-<meta name="description" content="A free music player for Windows, Mac and Linux. Your files, YouTube and SoundCloud in one place, lyrics word by word, playlists from any link, rooms with friends and 37 looks. No ads.">
+<meta name="description" content="A free music player for Windows, Mac, Linux and Android. Your files, YouTube and SoundCloud in one place, lyrics word by word, playlists from any link, rooms with friends and 37 looks. No ads.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Download Kira Music">
-<meta property="og:description" content="A free music player for Windows, Mac and Linux with 37 looks. Version __VERSION__.">
+<meta property="og:description" content="A free music player for Windows, Mac, Linux and Android with 37 looks. Version __VERSION__.">
 <meta property="og:url" content="https://app.kiramusic.workers.dev/">
 <meta property="og:image" content="https://app.kiramusic.workers.dev/img/card5.jpg">
 <meta property="og:image:width" content="1200">
@@ -27,6 +27,7 @@
   <a class="brand" href="#top"><img src="img/icon.svg" alt="" width="34" height="34">Kira Music</a>
   <nav aria-label="Sections">
     <a href="#features" data-t="navFeatures">Features</a>
+    <a href="#android">Android</a>
     <a href="#install" data-t="navInstall">Install</a>
     <a href="#questions" data-t="navQuestions">Questions</a>
   </nav>
@@ -45,8 +46,8 @@
           <a class="get" href="https://app.kiramusic.workers.dev/download/windows" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="download">Download for Windows</span></a>
           <a class="pill" href="https://discord.gg/U2jZhzQZkr" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.6 5.2A17 17 0 0 0 15.4 4l-.5 1.1a15.6 15.6 0 0 0-5.8 0L8.6 4a17 17 0 0 0-4.2 1.2C1.7 9.2 1 13.1 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8-1.8-.9.5-.4a12.2 12.2 0 0 0 11.4 0l.5.4-1.8.9 1.1 1.8a17 17 0 0 0 5.2-2.6c.5-4.5-.7-8.4-3.1-11.8ZM8.7 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Z"/></svg><span>Discord</span><small id="online" data-n="__ONLINE__"><i></i><span id="onlineN">__ONLINE__</span> <span data-t="onlineWord">online</span></small></a>
         </div>
-        <p class="phone" id="phone" hidden><span data-t="phoneText">Kira Music is for computers. Open this page on your PC to download it.</span> <button type="button" id="copy" data-t="copyLink">Copy the link</button></p>
-        <p class="others"><span data-t="also">Also for</span> <a href="https://app.kiramusic.workers.dev/download/mac">Mac</a> <small>(Apple M1, M2…)</small> · <a href="https://app.kiramusic.workers.dev/download/linux">Ubuntu, Debian</a> · <a href="https://app.kiramusic.workers.dev/download/appimage">Linux (AppImage)</a></p>
+        <p class="phone" id="phone" hidden><span data-t="phoneText">Kira Music is for computers and Android phones. Open this page on one of them to download it.</span> <button type="button" id="copy" data-t="copyLink">Copy the link</button></p>
+        <p class="others"><span data-t="also">Also for</span> <a href="https://app.kiramusic.workers.dev/download/mac">Mac</a> <small>(Apple M1, M2…)</small> · <a href="https://app.kiramusic.workers.dev/download/linux">Ubuntu, Debian</a> · <a href="https://app.kiramusic.workers.dev/download/appimage">Linux (AppImage)</a> · <a href="#android">Android</a></p>
       </div>
     </div>
     <div class="stage" id="looks-band">
@@ -68,6 +69,21 @@
       </div>
       <div class="lyr" id="lyr" aria-hidden="true"></div>
     </div>
+  </section>
+
+  <section class="band droid" id="android">
+    <div class="droid-say">
+      <h2 data-t="droidTitle">Kira on your Android</h2>
+      <p data-t="droidText">The same Kira in your pocket: lyrics word by word, your playlists, your friends and 23 looks. It keeps playing with the screen off, and you control it from the notification.</p>
+      <div class="ctas"><a class="get" href="https://app.kiramusic.workers.dev/download/android" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="droidGet">Download for Android</span></a></div>
+      <ol>
+        <li data-t="droid1">Open the file you downloaded.</li>
+        <li data-t="droid2">Android asks for permission to install apps from your browser: allow it.</li>
+        <li data-t="droid3">Press Install and sign in with the account of your computer.</li>
+      </ol>
+      <small data-t="droidNote">For Android 8 or newer. It is not on Google Play, and each new version is downloaded from here.</small>
+    </div>
+    <div class="droid-phones" aria-hidden="true"><img src="img/phone-lib.webp" width="540" height="1135" alt="" loading="lazy"><img src="img/phone-play.webp" width="540" height="1135" alt="" loading="lazy"></div>
   </section>
 
   <section class="band features">
