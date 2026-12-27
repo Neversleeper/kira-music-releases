@@ -4,6 +4,7 @@
 #   /404.html    opens the share page for the pretty links (/s/sc/<artist>/<song>, /s/yt/<id>)
 #   /confirmed/  where the link of the sign-up confirmation email lands
 #   /password/   «forgot my password»: asks for the link, and for the new password when the link is opened
+#   /terms/ /privacy/  written by scripts/legal-pages.cjs of the app's project
 name: pages
 on:
   push:
@@ -34,7 +35,7 @@ jobs:
           mkdir -p public/s
           cp s/index.html s/s.js public/s/
           cp s/404.html public/404.html
-          cp -r confirmed password public/
+          cp -r confirmed password terms privacy public/
           cp -r img fonts home.css home.js words.js public/
           # the newest release: its number, its day and the size of the installer
           R=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName,publishedAt,assets --jq '[(.tagName | ltrimstr("v")), .publishedAt[0:10], ([.assets[] | select(.name | endswith(".exe")) | .size][0] / 1000000 | round)] | @tsv')

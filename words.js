@@ -21,7 +21,7 @@ window.KIRA_WORDS = {
     es: {
       phoneText: "Kira Music es para computadoras y teléfonos Android. Abre esta página en uno de ellos para descargarla.", droidTitle: "Kira en tu Android", droidText: "La misma Kira en tu bolsillo: letras palabra por palabra, tus playlists, tus amigos y 23 diseños. Sigue sonando con la pantalla apagada y la manejas desde la notificación.", droidGet: "Descargar para Android", droid1: "Abre el archivo que descargaste.", droid2: "Android te pide permiso para instalar apps desde el navegador: acéptalo.", droid3: "Toca Instalar y entra con la misma cuenta de tu computadora.", droidNote: "Para Android 8 o más nuevo. No está en Google Play, y cada versión nueva se descarga desde aquí.", copyLink: "Copiar el enlace", copied: "Copiado",
       navFeatures: 'Qué hace', navLooks: 'Diseños', navInstall: 'Instalar', navQuestions: 'Preguntas', language: 'Idioma',
-      title: 'Toda tu música en un solo lugar', lead: 'Tus archivos, YouTube y SoundCloud en un solo reproductor. Letras palabra por palabra, playlists desde cualquier enlace, salas con tus amigos y 37 diseños. Gratis y sin anuncios.',
+      title: 'Toda tu música en un solo lugar', lead: 'Tus archivos, YouTube y SoundCloud en un solo reproductor. Letras palabra por palabra, playlists desde cualquier enlace, salas con tus amigos y 30 diseños. Gratis y sin anuncios.',
       download: 'Descargar para Windows', onlineWord: 'conectados', also: 'También para', version: 'Versión', smartscreen: 'Windows puede avisarte la primera vez: cómo seguir',
       featuresKicker: 'Qué hace', featuresTitle: 'Hecho para tu forma de escuchar',
       c1Title: 'Letras palabra por palabra', c1Text: 'Cada palabra se ilumina cuando se canta, y las líneas se acomodan una tras otra. Toca una línea y la canción salta ahí.',
@@ -31,19 +31,19 @@ window.KIRA_WORDS = {
       c4Title: 'En tu Discord', c4Text: 'Tu perfil muestra la canción, la portada y el tiempo, con un botón para que tus amigos la abran en Kira.', dcListening: 'Escuchando Kira Music',
       c5Title: 'La reproducción automática a tu manera', c5Text: 'Cuando se acaba la cola, Kira sigue con canciones como las tuyas, con artistas que conoces o con nuevos.', moodFamiliar: 'Conocido', moodBalanced: 'Equilibrado', moodNew: 'Nuevo',
       c6Title: 'Radio, podcasts y directos', c6Text: 'Miles de emisoras de todo el mundo, tus podcasts y el sonido de canales de Twitch, con aviso cuando empiezan en directo.', radioNow: 'Ahora: una canción todavía sin nombre',
-      looksTitle: '37 diseños. Hazlo tuyo.', looksText: 'Cada diseño cambia la app entera, no solo los colores. Estos son ocho; los otros 29 están dentro.',
+      looksTitle: '30 diseños. Hazlo tuyo.', looksText: 'Cada diseño cambia la app entera, no solo los colores. Estos son ocho; los otros 22 están dentro.',
       boxTitle: 'También trae', installTitle: 'Windows te preguntará una vez', installShort: 'El instalador aún no está firmado. Pulsa para ver los dos clics.',
       installText: 'El instalador aún no está firmado, así que Windows no sabe quién lo hizo y enseña esta ventana azul. Es lo esperado:',
       step1: 'Abre el archivo que descargaste.', step2: 'Pulsa «Más información» y luego «Ejecutar de todas formas».', step3: 'Listo. Desde entonces Kira se actualiza solo.',
       macText: 'En una Mac, la primera vez: Ajustes del Sistema, Privacidad y seguridad, «Abrir igualmente». Allí cada versión nueva se descarga desde esta página.',
       dlgTitle: 'Windows protegió su PC', dlgText: 'Microsoft Defender SmartScreen evitó el inicio de una aplicación no reconocida. Si ejecuta esta aplicación, podría poner en riesgo su PC.', dlgMore: 'Más información', dlgRun: 'Ejecutar de todas formas', dlgDont: 'No ejecutar',
       qTitle: 'Preguntas', lastTitle: 'Empieza a escuchar', join: 'Únete a nuestro Discord', joinText: 'Versiones nuevas, ayuda cuando algo falla y un sitio para tus ideas.',
-      older: 'Versiones anteriores', note: 'Kira Music no forma parte de YouTube, SoundCloud, Spotify, Deezer ni Apple Music. Las canciones y portadas que se ven aquí son inventadas.'
+      terms: 'Términos de uso', privacy: 'Política de privacidad', older: 'Versiones anteriores', note: 'Kira Music no forma parte de YouTube, SoundCloud, Spotify, Deezer ni Apple Music. Las canciones y portadas que se ven aquí son inventadas.'
     },
     pt: {
       phoneText: "O Kira Music é para computadores e telefones Android. Abra esta página em um deles para baixar.", droidTitle: "O Kira no seu Android", droidText: "O mesmo Kira no seu bolso: letras palavra por palavra, suas playlists, seus amigos e 23 visuais. Continua tocando com a tela apagada e você controla pela notificação.", droidGet: "Baixar para Android", droid1: "Abra o arquivo que você baixou.", droid2: "O Android pede permissão para instalar apps pelo navegador: aceite.", droid3: "Toque em Instalar e entre com a mesma conta do computador.", droidNote: "Para Android 8 ou mais novo. Não está no Google Play, e cada versão nova é baixada daqui.", copyLink: "Copiar o link", copied: "Copiado",
       navFeatures: 'O que faz', navLooks: 'Visuais', navInstall: 'Instalar', navQuestions: 'Perguntas', language: 'Idioma',
-      title: 'Toda a sua música em um só lugar', lead: 'Seus arquivos, YouTube e SoundCloud em um só player. Letras palavra por palavra, playlists de qualquer link, salas com os amigos e 37 visuais. Grátis e sem anúncios.',
+      title: 'Toda a sua música em um só lugar', lead: 'Seus arquivos, YouTube e SoundCloud em um só player. Letras palavra por palavra, playlists de qualquer link, salas com os amigos e 30 visuais. Grátis e sem anúncios.',
       download: 'Baixar para Windows', onlineWord: 'online', also: 'Também para', version: 'Versão', smartscreen: 'O Windows pode avisar na primeira vez: como continuar',
       featuresKicker: 'O que faz', featuresTitle: 'Feito para o seu jeito de ouvir',
       c1Title: 'Letras palavra por palavra', c1Text: 'Cada palavra acende quando é cantada, e as linhas se encaixam uma após a outra. Toque numa linha e a música pula para lá.',
@@ -53,19 +53,19 @@ window.KIRA_WORDS = {
       c4Title: 'No seu Discord', c4Text: 'Seu perfil mostra a música, a capa e o tempo, com um botão para os amigos abrirem no Kira.', dcListening: 'Ouvindo Kira Music',
       c5Title: 'Reprodução automática do seu jeito', c5Text: 'Quando a fila acaba, o Kira continua com músicas parecidas com as suas, com artistas que você conhece ou com novos.', moodFamiliar: 'Conhecido', moodBalanced: 'Equilibrado', moodNew: 'Novo',
       c6Title: 'Rádio, podcasts e ao vivo', c6Text: 'Milhares de estações do mundo todo, seus podcasts e o som de canais da Twitch, com aviso quando entram ao vivo.', radioNow: 'Agora: uma música ainda sem nome',
-      looksTitle: '37 visuais. Deixe do seu jeito.', looksText: 'Cada visual muda o app inteiro, não só as cores. Estes são oito; os outros 29 estão lá dentro.',
+      looksTitle: '30 visuais. Deixe do seu jeito.', looksText: 'Cada visual muda o app inteiro, não só as cores. Estes são oito; os outros 22 estão lá dentro.',
       boxTitle: 'Também vem com', installTitle: 'O Windows vai perguntar uma vez', installShort: 'O instalador ainda não é assinado. Clique para ver os dois cliques.',
       installText: 'O instalador ainda não é assinado, então o Windows não sabe quem o fez e mostra esta janela azul. É o esperado:',
       step1: 'Abra o arquivo que você baixou.', step2: 'Clique em «Mais informações» e depois em «Executar assim mesmo».', step3: 'Pronto. Daí em diante o Kira se atualiza sozinho.',
       macText: 'No Mac, na primeira vez: Ajustes do Sistema, Privacidade e Segurança, «Abrir Mesmo Assim». Lá cada versão nova é baixada nesta página.',
       dlgTitle: 'O Windows protegeu o computador', dlgText: 'O Microsoft Defender SmartScreen impediu a inicialização de um aplicativo não reconhecido. A execução deste aplicativo pode colocar o computador em risco.', dlgMore: 'Mais informações', dlgRun: 'Executar assim mesmo', dlgDont: 'Não executar',
       qTitle: 'Perguntas', lastTitle: 'Comece a ouvir', join: 'Entre no nosso Discord', joinText: 'Versões novas, ajuda quando algo falha e um lugar para suas ideias.',
-      older: 'Versões anteriores', note: 'O Kira Music não faz parte do YouTube, SoundCloud, Spotify, Deezer nem Apple Music. As músicas e capas mostradas aqui são inventadas.'
+      terms: 'Termos de uso', privacy: 'Política de privacidade', older: 'Versões anteriores', note: 'O Kira Music não faz parte do YouTube, SoundCloud, Spotify, Deezer nem Apple Music. As músicas e capas mostradas aqui são inventadas.'
     },
     fr: {
       phoneText: "Kira Music est fait pour les ordinateurs et les téléphones Android. Ouvre cette page sur l’un d’eux pour le télécharger.", droidTitle: "Kira sur ton Android", droidText: "Le même Kira dans ta poche : paroles mot à mot, tes playlists, tes amis et 23 looks. La musique continue écran éteint, et tu la contrôles depuis la notification.", droidGet: "Télécharger pour Android", droid1: "Ouvre le fichier téléchargé.", droid2: "Android demande l’autorisation d’installer des applis depuis le navigateur : accepte.", droid3: "Appuie sur Installer et connecte-toi avec le compte de ton ordinateur.", droidNote: "Pour Android 8 ou plus récent. Il n’est pas sur Google Play, et chaque nouvelle version se télécharge ici.", copyLink: "Copier le lien", copied: "Copié",
       navFeatures: 'Ce qu’il fait', navLooks: 'Apparences', navInstall: 'Installer', navQuestions: 'Questions', language: 'Langue',
-      title: 'Toute ta musique au même endroit', lead: 'Tes fichiers, YouTube et SoundCloud dans un seul lecteur. Des paroles mot à mot, des playlists depuis n’importe quel lien, des salles avec tes amis et 37 apparences. Gratuit et sans pub.',
+      title: 'Toute ta musique au même endroit', lead: 'Tes fichiers, YouTube et SoundCloud dans un seul lecteur. Des paroles mot à mot, des playlists depuis n’importe quel lien, des salles avec tes amis et 30 apparences. Gratuit et sans pub.',
       download: 'Télécharger pour Windows', onlineWord: 'en ligne', also: 'Aussi pour', version: 'Version', smartscreen: 'Windows peut te prévenir la première fois : comment continuer',
       featuresKicker: 'Ce qu’il fait', featuresTitle: 'Fait pour ta façon d’écouter',
       c1Title: 'Des paroles mot à mot', c1Text: 'Chaque mot s’allume quand il est chanté, et les lignes se placent l’une après l’autre. Touche une ligne et le titre y saute.',
@@ -75,19 +75,19 @@ window.KIRA_WORDS = {
       c4Title: 'Sur ton Discord', c4Text: 'Ton profil montre le titre, la pochette et le temps, avec un bouton pour que tes amis l’ouvrent dans Kira.', dcListening: 'Écoute Kira Music',
       c5Title: 'La lecture auto à ta façon', c5Text: 'Quand la file se termine, Kira continue avec des titres comme les tiens, avec des artistes que tu connais ou des nouveaux.', moodFamiliar: 'Familier', moodBalanced: 'Équilibré', moodNew: 'Nouveau',
       c6Title: 'Radio, podcasts et directs', c6Text: 'Des milliers de stations du monde entier, tes podcasts et le son des chaînes Twitch, avec une alerte quand elles passent en direct.', radioNow: 'En ce moment : un titre encore sans nom',
-      looksTitle: '37 apparences. À ton image.', looksText: 'Chaque apparence change toute l’app, pas seulement les couleurs. En voici huit ; les 29 autres sont à l’intérieur.',
+      looksTitle: '30 apparences. À ton image.', looksText: 'Chaque apparence change toute l’app, pas seulement les couleurs. En voici huit ; les 22 autres sont à l’intérieur.',
       boxTitle: 'Il y a aussi', installTitle: 'Windows te demandera une fois', installShort: 'L’installateur n’est pas encore signé. Clique pour voir les deux clics.',
       installText: 'L’installateur n’est pas encore signé : Windows ne sait pas qui l’a fait et montre cette fenêtre bleue. C’est normal :',
       step1: 'Ouvre le fichier téléchargé.', step2: 'Clique sur « Informations complémentaires », puis « Exécuter quand même ».', step3: 'C’est fait. Ensuite, Kira se met à jour tout seul.',
       macText: 'Sur Mac, la première fois : Réglages Système, Confidentialité et sécurité, « Ouvrir quand même ». Là, chaque nouvelle version se télécharge sur cette page.',
       dlgTitle: 'Windows a protégé votre ordinateur', dlgText: 'Microsoft Defender SmartScreen a empêché le démarrage d’une application non reconnue. L’exécution de cette application peut mettre votre ordinateur en danger.', dlgMore: 'Informations complémentaires', dlgRun: 'Exécuter quand même', dlgDont: 'Ne pas exécuter',
       qTitle: 'Questions', lastTitle: 'Commence à écouter', join: 'Rejoins notre Discord', joinText: 'Les nouvelles versions, de l’aide quand ça coince et un endroit pour tes idées.',
-      older: 'Versions précédentes', note: 'Kira Music ne fait pas partie de YouTube, SoundCloud, Spotify, Deezer ni Apple Music. Les titres et pochettes montrés ici sont inventés.'
+      terms: 'Conditions d’utilisation', privacy: 'Politique de confidentialité', older: 'Versions précédentes', note: 'Kira Music ne fait pas partie de YouTube, SoundCloud, Spotify, Deezer ni Apple Music. Les titres et pochettes montrés ici sont inventés.'
     },
     tr: {
       phoneText: "Kira Music bilgisayarlar ve Android telefonlar içindir. İndirmek için bu sayfayı bunlardan birinde aç.", droidTitle: "Kira Android telefonunda", droidText: "Aynı Kira cebinde: kelime kelime sözler, çalma listelerin, arkadaşların ve 23 görünüm. Ekran kapalıyken de çalar, bildirimden kontrol edersin.", droidGet: "Android için indir", droid1: "İndirdiğin dosyayı aç.", droid2: "Android, tarayıcıdan uygulama yüklemek için izin ister: izin ver.", droid3: "Yükle’ye bas ve bilgisayarındaki hesapla giriş yap.", droidNote: "Android 8 veya üstü için. Google Play’de yok; her yeni sürüm buradan indirilir.", copyLink: "Bağlantıyı kopyala", copied: "Kopyalandı",
       navFeatures: 'Neler yapar', navLooks: 'Görünümler', navInstall: 'Kurulum', navQuestions: 'Sorular', language: 'Dil',
-      title: 'Tüm müziğin tek bir yerde', lead: 'Dosyaların, YouTube ve SoundCloud tek bir oynatıcıda. Kelime kelime sözler, her bağlantıdan çalma listeleri, arkadaşlarınla odalar ve 37 görünüm. Ücretsiz ve reklamsız.',
+      title: 'Tüm müziğin tek bir yerde', lead: 'Dosyaların, YouTube ve SoundCloud tek bir oynatıcıda. Kelime kelime sözler, her bağlantıdan çalma listeleri, arkadaşlarınla odalar ve 30 görünüm. Ücretsiz ve reklamsız.',
       download: 'Windows için indir', onlineWord: 'çevrimiçi', also: 'Şunlar için de var:', version: 'Sürüm', smartscreen: 'Windows ilk seferde uyarabilir: nasıl devam edilir',
       featuresKicker: 'Neler yapar', featuresTitle: 'Senin dinleme şekline göre yapıldı',
       c1Title: 'Kelime kelime sözler', c1Text: 'Her kelime söylendiğinde parlar, satırlar birbiri ardına yerine kayar. Bir satıra dokun, şarkı oraya atlasın.',
@@ -97,19 +97,19 @@ window.KIRA_WORDS = {
       c4Title: 'Discord’unda', c4Text: 'Profilin şarkıyı, kapağı ve süreyi gösterir; arkadaşların Kira’da açsın diye bir düğmeyle.', dcListening: 'Kira Music dinliyor',
       c5Title: 'Sana göre otomatik çalma', c5Text: 'Sıra bitince Kira seninkilere benzeyen şarkılarla, bildiğin sanatçılarla ya da yenileriyle devam eder.', moodFamiliar: 'Tanıdık', moodBalanced: 'Dengeli', moodNew: 'Yeni',
       c6Title: 'Radyo, podcast ve canlı yayın', c6Text: 'Dünyanın her yerinden binlerce istasyon, podcast’lerin ve Twitch kanallarının sesi; yayın başlayınca haber verir.', radioNow: 'Şimdi: henüz adı olmayan bir şarkı',
-      looksTitle: '37 görünüm. Sana göre olsun.', looksText: 'Her görünüm sadece renkleri değil, tüm uygulamayı değiştirir. Bunlar sekizi; diğer 29’u içeride.',
+      looksTitle: '30 görünüm. Sana göre olsun.', looksText: 'Her görünüm sadece renkleri değil, tüm uygulamayı değiştirir. Bunlar sekizi; diğer 22’si içeride.',
       boxTitle: 'İçinde ayrıca', installTitle: 'Windows bir kez soracak', installShort: 'Yükleyici henüz imzalı değil. İki tıklamayı görmek için bas.',
       installText: 'Yükleyici henüz imzalı değil; Windows onu kimin yaptığını bilmediği için bu mavi pencereyi gösterir. Bu beklenen bir şey:',
       step1: 'İndirdiğin dosyayı aç.', step2: '«Ek bilgi»ye, ardından «Yine de çalıştır»a bas.', step3: 'Bitti. Bundan sonra Kira kendini günceller.',
       macText: 'Mac’te ilk seferde: Sistem Ayarları, Gizlilik ve Güvenlik, «Yine de Aç». Orada her yeni sürüm bu sayfadan indirilir.',
       dlgTitle: 'Windows kişisel bilgisayarınızı korudu', dlgText: 'Microsoft Defender SmartScreen tanınmayan bir uygulamanın başlatılmasını engelledi. Bu uygulamayı çalıştırmak bilgisayarınızı riske atabilir.', dlgMore: 'Ek bilgi', dlgRun: 'Yine de çalıştır', dlgDont: 'Çalıştırma',
       qTitle: 'Sorular', lastTitle: 'Dinlemeye başla', join: 'Discord’umuza katıl', joinText: 'Yeni sürümler, bir şey bozulunca yardım ve fikirlerin için bir yer.',
-      older: 'Eski sürümler', note: 'Kira Music, YouTube, SoundCloud, Spotify, Deezer veya Apple Music’in bir parçası değildir. Burada görülen şarkılar ve kapaklar uydurmadır.'
+      terms: 'Kullanım koşulları', privacy: 'Gizlilik politikası', older: 'Eski sürümler', note: 'Kira Music, YouTube, SoundCloud, Spotify, Deezer veya Apple Music’in bir parçası değildir. Burada görülen şarkılar ve kapaklar uydurmadır.'
     },
     pl: {
       phoneText: "Kira Music jest na komputery i telefony z Androidem. Otwórz tę stronę na jednym z nich, aby ją pobrać.", droidTitle: "Kira na twoim Androidzie", droidText: "Ta sama Kira w kieszeni: teksty słowo po słowie, twoje playlisty, znajomi i 23 wyglądy. Gra przy wyłączonym ekranie, a sterujesz nią z powiadomienia.", droidGet: "Pobierz na Androida", droid1: "Otwórz pobrany plik.", droid2: "Android zapyta o zgodę na instalowanie aplikacji z przeglądarki: zezwól.", droid3: "Naciśnij Zainstaluj i zaloguj się na konto z komputera.", droidNote: "Na Androida 8 lub nowszego. Nie ma jej w Google Play, a każdą nową wersję pobiera się stąd.", copyLink: "Skopiuj link", copied: "Skopiowano",
       navFeatures: 'Co potrafi', navLooks: 'Wyglądy', navInstall: 'Instalacja', navQuestions: 'Pytania', language: 'Język',
-      title: 'Cała twoja muzyka w jednym miejscu', lead: 'Twoje pliki, YouTube i SoundCloud w jednym odtwarzaczu. Tekst słowo po słowie, playlisty z dowolnego linku, pokoje ze znajomymi i 37 wyglądów. Za darmo i bez reklam.',
+      title: 'Cała twoja muzyka w jednym miejscu', lead: 'Twoje pliki, YouTube i SoundCloud w jednym odtwarzaczu. Tekst słowo po słowie, playlisty z dowolnego linku, pokoje ze znajomymi i 30 wyglądów. Za darmo i bez reklam.',
       download: 'Pobierz na Windows', onlineWord: 'online', also: 'Także na', version: 'Wersja', smartscreen: 'Windows może ostrzec za pierwszym razem: jak dalej',
       featuresKicker: 'Co potrafi', featuresTitle: 'Stworzony do twojego słuchania',
       c1Title: 'Tekst słowo po słowie', c1Text: 'Każde słowo zapala się, gdy jest śpiewane, a linijki wsuwają się jedna po drugiej. Dotknij linijki, a utwór tam przeskoczy.',
@@ -119,14 +119,14 @@ window.KIRA_WORDS = {
       c4Title: 'Na twoim Discordzie', c4Text: 'Twój profil pokazuje utwór, okładkę i czas, z przyciskiem, by znajomi otworzyli go w Kirze.', dcListening: 'Słucha Kira Music',
       c5Title: 'Autoodtwarzanie po twojemu', c5Text: 'Gdy kolejka się kończy, Kira gra dalej utwory podobne do twoich, znanych artystów albo nowych.', moodFamiliar: 'Znane', moodBalanced: 'Zrównoważone', moodNew: 'Nowe',
       c6Title: 'Radio, podcasty i transmisje', c6Text: 'Tysiące stacji z całego świata, twoje podcasty i dźwięk kanałów Twitcha, z powiadomieniem, gdy zaczynają na żywo.', radioNow: 'Teraz: utwór jeszcze bez nazwy',
-      looksTitle: '37 wyglądów. Po twojemu.', looksText: 'Każdy wygląd zmienia całą aplikację, nie tylko kolory. Oto osiem; pozostałe 29 jest w środku.',
+      looksTitle: '30 wyglądów. Po twojemu.', looksText: 'Każdy wygląd zmienia całą aplikację, nie tylko kolory. Oto osiem; pozostałe 22 są w środku.',
       boxTitle: 'W środku jest też', installTitle: 'Windows zapyta cię raz', installShort: 'Instalator nie jest jeszcze podpisany. Kliknij, aby zobaczyć dwa kliknięcia.',
       installText: 'Instalator nie jest jeszcze podpisany, więc Windows nie wie, kto go zrobił, i pokazuje to niebieskie okno. Tak ma być:',
       step1: 'Otwórz pobrany plik.', step2: 'Naciśnij „Więcej informacji”, a potem „Uruchom mimo to”.', step3: 'Gotowe. Odtąd Kira aktualizuje się sama.',
       macText: 'Na Macu za pierwszym razem: Ustawienia systemowe, Prywatność i ochrona, «Otwórz mimo to». Tam każdą nową wersję pobiera się z tej strony.',
       dlgTitle: 'System Windows ochronił ten komputer', dlgText: 'Filtr Microsoft Defender SmartScreen zapobiegł uruchomieniu nierozpoznanej aplikacji. Uruchomienie tej aplikacji może narazić komputer na ryzyko.', dlgMore: 'Więcej informacji', dlgRun: 'Uruchom mimo to', dlgDont: 'Nie uruchamiaj',
       qTitle: 'Pytania', lastTitle: 'Zacznij słuchać', join: 'Dołącz do naszego Discorda', joinText: 'Nowe wersje, pomoc, gdy coś nie działa, i miejsce na twoje pomysły.',
-      older: 'Starsze wersje', note: 'Kira Music nie jest częścią YouTube, SoundCloud, Spotify, Deezera ani Apple Music. Utwory i okładki pokazane tutaj są zmyślone.'
+      terms: 'Warunki korzystania', privacy: 'Polityka prywatności', older: 'Starsze wersje', note: 'Kira Music nie jest częścią YouTube, SoundCloud, Spotify, Deezera ani Apple Music. Utwory i okładki pokazane tutaj są zmyślone.'
     }
   }
 }
