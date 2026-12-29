@@ -1,8 +1,8 @@
-version: 1.0.174
+version: 1.0.175
 files:
-  - url: Kira-Music-Setup-1.0.174.exe
-    sha512: 3WtDapLmFMtN2n7LEadyn5ko1yeTkYxWwHpc0pdD2Z+92bYmW7vON67uz5hvgNbhq62dqrtEhnX0YdaCpRrF9A==
-    size: 141890154
-path: Kira-Music-Setup-1.0.174.exe
-sha512: 3WtDapLmFMtN2n7LEadyn5ko1yeTkYxWwHpc0pdD2Z+92bYmW7vON67uz5hvgNbhq62dqrtEhnX0YdaCpRrF9A==
-releaseDate: '2026-12-28T15:02:07.530Z'
+  - url: Kira-Music-Setup-1.0.175.exe
+    sha512: Nq+3ayRgcFvBmgIYz9T1hG0EYOy/RoMOjpmO0liZLAFnfCfKUmDvGtJPnThpxyvf+dklWbCvPfH+n5HbfEhbcg==
+    size: 141904263
+path: Kira-Music-Setup-1.0.175.exe
+sha512: Nq+3ayRgcFvBmgIYz9T1hG0EYOy/RoMOjpmO0liZLAFnfCfKUmDvGtJPnThpxyvf+dklWbCvPfH+n5HbfEhbcg==
+releaseDate: '2026-12-29T05:29:42.178Z'
